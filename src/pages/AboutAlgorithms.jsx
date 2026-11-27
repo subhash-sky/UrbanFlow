@@ -1,0 +1,23 @@
+import { Activity, AlertTriangle, Check, GitBranch, Info, Waypoints } from 'lucide-react'
+
+export default function AboutAlgorithms() {
+  return (
+    <div className="page-stack">
+      <section className="page-title-row"><div><div className="eyebrow"><Waypoints size={13} /> THE ROUTING ENGINES</div><h1>About <span>algorithms</span></h1><p>Two classic graph algorithms, one goal: move efficiently through the city.</p></div><div className="about-icon"><GitBranch size={21} /></div></section>
+      <section className="algorithm-cards">
+        <article className="panel algorithm-info-card dijkstra-card"><div className="algorithm-card-top"><span className="algorithm-large-icon dijkstra-symbol"><Activity size={20} /></span><span className="complexity-pill">O((V + E) log V)</span></div><div className="section-kicker">GREEDY SHORTEST-PATH SEARCH</div><h2>Dijkstra's algorithm</h2><p className="algorithm-lead">Finds the shortest paths from a source to all other vertices when every road weight is non-negative.</p>
+          <div className="principle-box"><b>How it works</b><ol><li>Set the source distance to zero; all others start at infinity.</li><li>Use a min-priority queue to choose the closest unvisited location.</li><li>Relax each outgoing road if a shorter route is found.</li><li>Continue until the destination is reached or the network is exhausted.</li></ol></div>
+          <div className="algorithm-facts"><div><small>TIME · BINARY HEAP</small><b>O((V + E) log V)</b></div><div><small>SPACE</small><b>O(V + E)</b></div></div>
+          <div className="pros-cons"><div><b><Check size={14} /> Advantages</b><p>Efficient for non-negative road networks; stops early once the destination is settled.</p></div><div className="limitation"><b><AlertTriangle size={14} /> Limitation</b><p>Does not support negative edge weights; greedy selection can become invalid.</p></div></div>
+        </article>
+        <article className="panel algorithm-info-card bellman-card"><div className="algorithm-card-top"><span className="algorithm-large-icon bellman-symbol"><GitBranch size={20} /></span><span className="complexity-pill purple-pill">O(V × E)</span></div><div className="section-kicker">ITERATIVE EDGE RELAXATION</div><h2>Bellman-Ford algorithm</h2><p className="algorithm-lead">Computes shortest paths even with negative edge weights and detects reachable negative-weight cycles.</p>
+          <div className="principle-box"><b>How it works</b><ol><li>Initialize source distance to zero; assign infinity to every other vertex.</li><li>Relax every edge, updating distances when a shorter path is found.</li><li>Repeat the edge pass up to V − 1 times; stop early if nothing changes.</li><li>Run one extra pass: any further improvement means a negative cycle.</li></ol></div>
+          <div className="algorithm-facts"><div><small>TIME</small><b>O(V × E)</b></div><div><small>SPACE</small><b>O(V)</b></div></div>
+          <div className="pros-cons"><div><b><Check size={14} /> Advantages</b><p>Supports negative weights and detects negative-weight cycles.</p></div><div className="limitation"><b><AlertTriangle size={14} /> Limitation</b><p>Slower on large, dense graphs due to repeated full edge scans.</p></div></div>
+        </article>
+      </section>
+      <section className="panel algorithm-comparison-note"><div className="note-icon"><Info size={18} /></div><div><div className="section-kicker">WHICH ONE SHOULD I USE?</div><h2>Choose based on your road weights</h2><p>For ordinary city road networks, weights represent physical distance and are non-negative—Dijkstra is generally the preferred choice. Bellman-Ford is useful when negative edge costs are meaningful or when negative cycles must be detected. This application validates road distances as positive values in its city editor.</p></div></section>
+      <section className="panel graph-glossary"><div className="panel-heading"><div><div className="section-kicker">GRAPH MODEL</div><h2>How this city is represented</h2></div><span className="panel-icon"><Waypoints size={17} /></span></div><div className="glossary-grid"><div><span className="glossary-number">01</span><b>Locations → vertices</b><p>Each intersection or landmark is a graph vertex with a name and map coordinates.</p></div><div><span className="glossary-number">02</span><b>Roads → edges</b><p>Each road is a bidirectional edge connecting two locations in the network.</p></div><div><span className="glossary-number">03</span><b>Distance → weight</b><p>Positive kilometre distances are edge weights; algorithms minimize total route distance.</p></div></div></section>
+    </div>
+  )
+}
